@@ -7,6 +7,10 @@
 ## Project Title
 **Skill to Job — Hybrid AI Virtual Internship & Zero-CV Talent Evaluation Platform**
 
+## Live Demo & Repository Links
+- **Live Zero-Setup Demo (GitHub Pages):** https://samandarbaxodir.github.io/skill-to-job-ai/
+- **Public GitHub Repository:** https://github.com/samandarBaxodir/skill-to-job-ai
+
 ## Short Tagline (<= 120 chars)
 Cost-optimized 70/30 Hybrid AI virtual internship platform replacing biased CVs with verified, explainable skill proof.
 
@@ -66,10 +70,22 @@ We intentionally avoided building a fragile, expensive "LLM wrapper." Instead, w
 
 ---
 
-## What's Next for Skill to Job
-- Expand tracks beyond Python Backend to **Data Engineering, Frontend (TypeScript/React), and Cybersecurity**.
-- Add Docker/gVisor multi-language sandboxes for large-scale cloud concurrency.
-- Partner with universities and regional tech hubs to onboard real company backlog challenges for underserved youth.
+## What's Next for Skill to Job (Multi-Domain Scalability: 10 Verticals / 50+ Roles)
+We intentionally built our MVP as a **deep Vertical Slice** on **Python Backend Engineering** to prove real deterministic sandbox & AST verification rather than a shallow LLM wrapper. Because our 4D scoring engine ($Q, S, M, \gamma(T)$), Chaos Injection, 90-second Mini-Defense, Bayesian ELO, and Zero-CV 2D Matrix are **domain-agnostic**, Skill to Job scales cleanly across **10 digital and knowledge-work verticals (50+ roles)** by plugging in domain-specific evaluators:
+1. **Software Engineering** *(Live MVP)* — Backend, Frontend, Mobile, DevOps, QA
+2. **Data Science & Analytics** — SQL, Python/Pandas, ML, BI Dashboards
+3. **Cybersecurity** — AppSec, SOC Log Analysis, OWASP Audits
+4. **UI/UX & Graphic Design** — Design Systems, WCAG Contrast & Grid Standards
+5. **Digital Marketing & SEO** — Campaign ROI Simulation, Copywriting, A/B Strategy
+6. **Product & Project Management** — PRD Authoring, Sprint/Backlog Chaos Shifts
+7. **Finance & Business Analysis** — Financial Modeling, P&L, IFRS Formula Accuracy
+8. **LegalTech & HR Compliance** — Contract Risk-Clause Detection & Policy Audits
+9. **Engineering & CAD/BIM** — Digital Schematics & Parametric Tolerance Verification
+10. **Education & Technical Content** — Instructional Design & Localization Rubrics
+
+*(Honest scope boundary: Physical clinical or manual trades are intentionally excluded from virtual sandbox claims beyond diagnostic theory.)*
+
+We will also add Docker/gVisor multi-language sandboxes for large-scale cloud concurrency and partner with universities and regional tech hubs to onboard real company backlog challenges for underserved youth.
 
 ---
 

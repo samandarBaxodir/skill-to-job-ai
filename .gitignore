@@ -22,3 +22,6 @@ mvp/skill_to_job.db
 Thumbs.db
 .vscode/
 .idea/
+
+# Local demo video renders (host on YouTube/Devpost)
+*.mp4

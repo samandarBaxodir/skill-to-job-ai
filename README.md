@@ -1,6 +1,7 @@
 # Skill to Job — Hybrid AI Virtual Internship & Zero-CV Talent Evaluation Platform
 
 > **2027 Teens in AI Global Challenge Submission** (EdTech + HR-Tech)  
+> **Live Demo (Zero-Setup):** https://samandarbaxodir.github.io/skill-to-job-ai/  
 > **Cost-Optimized Hybrid AI Architecture:** **70%** Deterministic Static/Dynamic Analysis (Python AST + Restricted Subprocess Sandbox) + **30%** Targeted LLM/RAG Inference.  
 > **Core Pillars:** Zero-CV Blind Evaluation • Explainable AI (XAI) • Anti-Cheat AST Mini-Defense • UN SDG 4 & SDG 8 Alignment.
 
@@ -100,7 +101,28 @@ where $R_{\text{task}} \in \{1250\text{ (Junior)},\; 1400\text{ (Middle)},\; 155
 
 ---
 
-## 4. Quick Start (Dual-Mode Deployment for Judges)
+## 4. Multi-Domain Scalability: 10 Digital & Knowledge-Work Verticals (50+ Roles)
+
+We intentionally engineered our MVP as a **deep Vertical Slice** on **Python Backend Engineering** to prove real deterministic sandbox & AST verification rather than a shallow multi-domain LLM wrapper. Because our core engine — the 4D formula $(Q, S, M, \gamma(T))$, mid-task **Chaos Injection**, **90-second Mini-Defense**, **Bayesian ELO**, and **Zero-CV 2D Matrix** — is **100% domain-agnostic**, Skill to Job scales cleanly across **10 digital and knowledge-work verticals** simply by plugging in domain-specific $Q/S$ evaluators:
+
+| # | Career Vertical | Target Roles | Plug-in $Q$ & $S$ Evaluator Mechanism |
+| :-: | :--- | :--- | :--- |
+| 1 | **Software Engineering** *(Live MVP)* | Backend, Frontend, Mobile, DevOps, QA | Isolated Sandbox + AST / Linter / Load Benchmark |
+| 2 | **Data Science & Analytics** | Data Analyst, ML Engineer, BI Developer | Dataset Metrics (F1, RMSE, SQL Latency) + Notebook Checks |
+| 3 | **Cybersecurity** | AppSec, SOC Analyst, Pentester | CTF / Log Analysis Sandbox + OWASP Compliance |
+| 4 | **UI/UX & Graphic Design** | Product Designer, UI/UX, Brand Designer | WCAG Contrast, Grid/Spacing Rules + Design Rubrics |
+| 5 | **Digital Marketing & SEO** | Growth Marketer, SEO, Copywriter | Campaign ROI Simulation + Brand & SEO Compliance |
+| 6 | **Product & Project Management** | Product Manager, Scrum Master, PM | PRD Completeness, Sprint/Backlog Prioritization + Chaos Shifts |
+| 7 | **Finance & Business Analysis** | Financial Analyst, Accountant, BizOps | Spreadsheet Formula Accuracy + IFRS / Audit Standards |
+| 8 | **LegalTech & HR Compliance** | Paralegal, Contract Analyst, HR Ops | Risk-Clause Detection + Regulatory Compliance Rubrics |
+| 9 | **Engineering & CAD/BIM** | Mechanical, Civil, Electrical CAD | Parametric Spec, Tolerance & Safety Code Checks |
+| 10 | **Education & Technical Content** | Instructional Designer, Tech Writer | Pedagogical Rubric, Accuracy & Localization Checks |
+
+*(Honest scope boundary: Physical clinical or manual trades — such as surgery, construction, or auto repair — cannot be fully evaluated in a virtual software sandbox beyond theoretical/diagnostic modules.)*
+
+---
+
+## 5. Quick Start (Dual-Mode Deployment for Judges)
 
 ### Mode A: Instant Static Demo (0 Seconds — GitHub Pages / Vercel / Local File)
 1. Double-click **`skill_to_job_mvp.html`** in the repository root (or deploy it directly to GitHub Pages / Vercel).
