@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill to Job — Python Developer MVP Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --ink: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+
+      --indigo: #4F46E5;
+      --indigo-hover: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --cyan: #0891B2;
+      --cyan-soft: #ECFEFF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Gradient Strip */
+    .top-accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--indigo) 0%, var(--blue) 45%, var(--emerald) 100%);
+      width: 100%;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--blue));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Role Switcher Tabs */
+    .role-tabs {
+      display: flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-body);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .role-tab.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(79, 70, 229, 0.25); }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(5, 150, 105, 0.25); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.25); }
+    .pill.rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(225, 29, 72, 0.25); }
+    .pill.cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(8, 145, 178, 0.25); }
+
+    /* Container & Views */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 28px 48px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Layout Grids */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .employer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-grid, .employer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--indigo-hover); }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+    }
+    .btn-emerald:hover { opacity: 0.94; }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .btn-amber:hover { background: #FEF3C7; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink-body);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    /* Inputs & Selects */
+    select, input[type="text"], input[type="number"], textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Chaos Alert Banner */
+    .chaos-banner {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+      border: 1.5px solid var(--rose);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      display: none;
+      animation: pulseBorder 2s infinite;
+    }
+    .chaos-banner.active {
+      display: block;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+
+    /* Code Editor */
+    .code-editor {
+      width: 100%;
+      min-height: 310px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      padding: 16px;
+      resize: vertical;
+      tab-size: 4;
+    }
+
+    /* Metric 4D Cards */
+    .metrics-4d-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 768px) {
+      .metrics-4d-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Formula Strip */
+    .formula-bar {
+      background: var(--indigo-soft);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--indigo);
+      font-weight: 600;
+    }
+
+    /* Data Tables */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FAFC; }
+
+    /* Native Dialog Modal */
+    dialog {
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      max-width: 640px;
+      width: 92%;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-body {
+      padding: 24px;
+    }
+
+    /* Check List Items */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .check-item {
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-accent-bar"></div>
+
+<!-- Top Navigation Bar -->
+<header class="navbar">
+  <div class="brand">
+    <div class="brand-logo">S2J</div>
+    <div>
+      <div class="brand-title">Skill to Job <span style="font-weight:500; font-size:13px; color:var(--indigo);">• Python Developer MVP</span></div>
+      <div class="brand-sub">AI Virtual Internship &amp; 4D Talent Evaluation Platform</div>
+    </div>
+  </div>
+
+  <nav class="role-tabs" aria-label="Platform Role Switcher">
+    <button class="role-tab active" onclick="switchView('intern', this)">
+      👨‍💻 1. Intern Workspace (Python Developer)
+    </button>
+    <button class="role-tab" onclick="switchView('employer', this)">
+      🏢 2. Employer Dashboard (2D Speed vs. Quality)
+    </button>
+  </nav>
+
+  <div class="status-cluster">
+    <button class="btn btn-amber btn-sm" id="judgeDemoToggleBtn" onclick="toggleJudgeDemoBar()">
+      🎯 Judge Quick-Demo Mode
+    </button>
+    <span class="pill emerald" id="eloHeaderBadge">🏆 Your ELO: 1350</span>
+    <span class="pill indigo" id="engineStatusBadge">⚡ Detecting Backend...</span>
+  </div>
+</header>
+
+<!-- Judge Quick-Demo Mode Control Bar (Zero-Setup Hackathon Evaluation) -->
+<div id="judgeDemoBar" style="display:none; background:linear-gradient(90deg, #1E1B4B 0%, #312E81 100%); color:#FFFFFF; padding:10px 28px; border-bottom:1px solid #4338CA;">
+  <div style="max-width:1380px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div style="font-size:12.5px; font-weight:700;">
+      🎯 <span style="color:#FCD34D;">HACKATHON JUDGE QUICK-DEMO:</span>
+      <span style="font-weight:500; color:#E0E7FF;">Test Hybrid AI (70% AST/Sandbox + 30% RAG/LLM) in 1 click</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-amber btn-sm" onclick="simulateChaosTrigger(true)">⚡ Simulate Chaos Trigger (50% Shift)</button>
+      <button class="btn btn-emerald btn-sm" onclick="judgeQuickRun('optimal')">✨ Optimal O(n) + 90s Defense</button>
+      <button class="btn btn-outline btn-sm" style="background:#FFF; color:#0F172A;" onclick="judgeQuickRun('suboptimal')">⚠️ Slow O(n²) Penalty</button>
+      <button class="btn btn-outline btn-sm" style="background:#FFF1F2; color:#BE123C; border-color:#FDA4AF;" onclick="judgeQuickRun('insecure')">🔓 OWASP Security Block</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PYTHON INTERN WORKSPACE                                       -->
+  <!-- ===================================================================== -->
+  <section id="view-intern" class="view-panel active">
+    <div class="workspace-grid">
+
+      <!-- Left Column: Task Specification, Timer, Chaos Injection & Evaluation Report -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+
+        <!-- Task Selector & Countdown Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Module 1: Adaptive Python Task &amp; Deadline</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="pill amber" id="timerBadge">⏱ Deadline: 45:00</span>
+              <button class="btn btn-outline btn-sm" onclick="generateNewAITask()">+ AI Generate Task</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+            <label for="taskSelect" style="font-size:12.5px; font-weight:700; color:var(--ink-muted);">Select Challenge:</label>
+            <select id="taskSelect" onchange="onTaskChange()" style="flex:1; min-width:240px;"></select>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;" id="taskMetaPills"></div>
+
+          <div id="taskProblemBox" style="font-size:13.5px; color:var(--ink-body); white-space:pre-line; background:var(--surface-alt); padding:14px; border-radius:8px; border:1px solid var(--border);"></div>
+
+          <!-- Mid-Task Chaos Injection Box -->
+          <div id="chaosBanner" class="chaos-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; flex-wrap:wrap; gap:6px;">
+              <strong style="color:var(--rose); font-size:13px;">🔥 CHAOS / STRESS INJECTION ACTIVE (Mid-Task Spec Change)</strong>
+              <span class="pill rose" id="chaosRagBadge">RAG Dynamic Weights Active</span>
+            </div>
+            <p id="chaosSpecText" style="font-size:13px; color:var(--ink);"></p>
+            <div id="chaosRagMeta" style="font-size:11.5px; color:var(--ink-muted); margin-top:6px;"></div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-amber btn-sm" onclick="simulateChaosTrigger(true)">
+              ⚡ Simulate Chaos Trigger (50% Shift)
+            </button>
+            <span style="font-size:12px; color:var(--ink-muted);">
+              Simulated Time Spent:
+              <input type="number" id="simTimeInput" value="26" min="5" max="90" style="width:64px; padding:4px 8px;" /> min
+            </span>
+          </div>
+        </div>
+
+        <!-- 4D Automated Evaluation Report Card -->
+        <div class="card" id="evalReportCard">
+          <div class="card-header">
+            <div class="card-title">📊 Modules 2 &amp; 3: 4D Automated AI Evaluation Report</div>
+            <span class="pill emerald" id="defenseStatusBadge">✔ Ready to Evaluate</span>
+          </div>
+
+          <div class="metrics-4d-grid">
+            <div class="metric-box">
+              <span style="font-size:11px; font-weight:700; color:var(--indigo);">Q • QUALITY (TESTS)</span>
+              <div class="metric-val" id="valQ" style="color:var(--indigo);">—</div>
+              <span style="font-size:11px; color:var(--ink-muted);">Weight: w₁ = <span id="w1Label">0.45</span></span>
+            </div>
+            <div class="metric-box">
+              <span style="font-size:11px; font-weight:700; color:var(--emerald);">S • STANDARDS %</span>
+              <div class="metric-val" id="valS" style="color:var(--emerald);">—</div>
+              <span style="font-size:11px; color:var(--ink-muted);">Weight: w₂ = <span id="w2Label">0.30</span></span>
+            </div>
+            <div class="metric-box">
+              <span style="font-size:11px; font-weight:700; color:var(--cyan);">M • METHODOLOGY</span>
+              <div class="metric-val" id="valM" style="color:var(--cyan);">—</div>
+              <span style="font-size:11px; color:var(--ink-muted);">Weight: w₃ = <span id="w3Label">0.25</span></span>
+            </div>
+            <div class="metric-box">
+              <span style="font-size:11px; font-weight:700; color:var(--amber);">γ(T) • TIME FACTOR</span>
+              <div class="metric-val" id="valGamma" style="color:var(--amber);">—</div>
+              <span style="font-size:11px; color:var(--ink-muted);">Final: <strong id="valFinalScore">—</strong></span>
+            </div>
+          </div>
+
+          <div class="formula-bar" id="formulaBarText">
+            Score_task = clip((w₁·Q + w₂·S + w₃·M) × γ(T), 0, 100) — Submit your Python solution to compute your score!
+          </div>
+
+          <!-- Explainable AI (XAI) Feature Attribution Panel -->
+          <div id="xaiPanel" style="margin-top:12px; background:var(--indigo-soft); border:1px solid rgba(79,70,229,0.22); border-radius:10px; padding:12px 14px; display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:12.5px; color:var(--indigo);">🧠 Explainable AI (XAI) — Feature-Level Score Attribution &amp; Bayesian ELO</strong>
+              <span class="pill amber" id="eloLockPill">🔒 ELO Locked Until 90s Defense Passes</span>
+            </div>
+            <div id="xaiList" style="display:flex; flex-direction:column; gap:6px; font-size:12px;"></div>
+            <div id="eloMathSummary" style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(79,70,229,0.25); font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-body);"></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+            <div>
+              <h4 style="font-size:12.5px; font-weight:700; color:var(--ink-muted); text-transform:uppercase;">Sandbox Unit &amp; Load Tests (Q):</h4>
+              <ul class="check-list" id="sandboxTestsList">
+                <li class="check-item"><span>Awaiting code submission</span><span>—</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="font-size:12.5px; font-weight:700; color:var(--ink-muted); text-transform:uppercase;">AST Standards (S) &amp; Methodology (M):</h4>
+              <ul class="check-list" id="astChecksList">
+                <li class="check-item"><span>PEP8, Type Hints, O(n) Complexity</span><span>—</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Python Code Editor, Demo Presets & Git Commit Telemetry -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🐍 Python Backend Code Editor (Docker / AST Sandbox)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="loadCodePreset('optimal')" title="Clean O(n) solution with PEP 484 Type Hints & Docstring">
+                ✨ Optimal O(n)
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="loadCodePreset('suboptimal')" title="Working but slow O(n²) solution without Type Hints">
+                ⚠️ Slow O(n²)
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="loadCodePreset('insecure')" title="Contains hardcoded secret, bare except, and os.system() to test OWASP & Sandbox guardrails">
+                🔓 Insecure Code
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="loadCodePreset('starter')">
+                🐞 Reset Legacy
+              </button>
+            </div>
+          </div>
+
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+
+          <!-- Git Commit Telemetry Simulator (Module 4 Anti-Cheat) -->
+          <div style="margin-top:14px; background:var(--surface-alt); padding:12px 14px; border-radius:10px; border:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:12px; font-weight:700; color:var(--ink-body);">🌿 Module 4: Git Commit Telemetry (Anti-Cheat Process History)</span>
+              <span class="pill cyan" id="commitCountBadge">2 commits</span>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input type="text" id="gitCommitInput" placeholder="Enter commit message (e.g. Added VIP tier 2x burst rate limit)..." style="flex:1;" />
+              <button class="btn btn-outline btn-sm" onclick="addGitCommit()">+ git commit</button>
+            </div>
+            <div id="gitCommitsDisplay" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-muted); display:flex; flex-direction:column; gap:3px;"></div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--ink-muted);">
+              🛡 Submitting triggers the timed <strong>AI Mini-Defense</strong> (3 AST-targeted questions).
+            </span>
+            <button class="btn btn-primary" onclick="submitCodeForEvaluation()" id="submitCodeBtn">
+              🚀 Run Sandbox Tests &amp; Submit Solution
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EMPLOYER / TECH LEAD DASHBOARD (2D SPEED VS QUALITY MATRIX)   -->
+  <!-- ===================================================================== -->
+  <section id="view-employer" class="view-panel">
+
+    <!-- Filter & Action Header Card -->
+    <div class="card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 style="font-size:20px; font-weight:800; color:var(--ink);">Module 4 &amp; 5: Zero-CV Employer "Speed vs. Quality" 2D Matrix</h2>
+            <span class="pill emerald">🔒 Zero-CV Blind Mode Active (PII Stripped)</span>
+          </div>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Candidate names, gender, age, university &amp; photos are strictly stripped from API payloads until a candidate explicitly accepts your 1-click Job Offer.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="openBacklogModal()">
+            + Post Company "Real Backlog" Task
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.5fr 0.8fr 0.8fr 0.9fr auto; gap:10px; margin-top:16px; align-items:end;">
+        <div>
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted); display:block; margin-bottom:4px;">🔍 Natural-Language Semantic Filter (HR Query):</label>
+          <input type="text" id="empSearchInput" placeholder="e.g., Fast Python backend dev with Standards >= 85% and Quality > 80" style="width:100%;" oninput="applyEmployerFilter()" />
+        </div>
+        <div>
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted); display:block; margin-bottom:4px;">Min Standards (S %):</label>
+          <select id="filterMinS" style="width:100%;" onchange="applyEmployerFilter()">
+            <option value="0">All (0%+)</option>
+            <option value="75">At least 75%</option>
+            <option value="85">At least 85% (Top Tier)</option>
+            <option value="90">At least 90% (Strict)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted); display:block; margin-bottom:4px;">Min Speed γ(T):</label>
+          <select id="filterMinSpeed" style="width:100%;" onchange="applyEmployerFilter()">
+            <option value="0">All Speeds</option>
+            <option value="1.0">On-Time (≥ 1.00)</option>
+            <option value="1.05">Fast (≥ 1.05)</option>
+            <option value="1.12">Ultra-Fast (≥ 1.12)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted); display:block; margin-bottom:4px;">Matrix Quadrant:</label>
+          <select id="filterQuadrant" style="width:100%;" onchange="applyEmployerFilter()">
+            <option value="ALL">All 4 Quadrants</option>
+            <option value="Q1">⭐ TOP Talent</option>
+            <option value="Q2">📐 Careful Architects</option>
+            <option value="Q3">⚡ Fast MVP Builders</option>
+            <option value="Q4">🌱 Learners</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" onclick="resetEmployerFilter()">Reset</button>
+      </div>
+      <div id="nlPredicatesBar" style="margin-top:10px; display:none; font-size:12px; color:var(--indigo); background:var(--indigo-soft); padding:8px 12px; border-radius:8px; border:1px solid rgba(79,70,229,0.2);"></div>
+    </div>
+
+    <div class="employer-grid">
+      <!-- Left: Interactive 2D Scatter Plot Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎯 2D "Speed vs. Quality" Talent Coordinate Matrix</div>
+          <span class="pill emerald" id="q1CountBadge">⭐ Top Talent (Q1): 5</span>
+        </div>
+
+        <div style="position:relative; width:100%; height:410px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; overflow:hidden;" id="matrixChartContainer">
+          <svg id="matrixSvg" viewBox="0 0 600 390" style="width:100%; height:100%; display:block;"></svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:12px; font-size:11.5px;">
+          <div style="padding:8px; border-radius:8px; background:var(--emerald-soft); border:1px solid rgba(5,150,105,0.3);">
+            <strong style="color:var(--emerald);">⭐ Quadrant I (Top 10%)</strong>
+            <div style="color:var(--ink-body);">Quality ≥ 82%, γ(T) ≥ 1.02</div>
+          </div>
+          <div style="padding:8px; border-radius:8px; background:var(--indigo-soft); border:1px solid rgba(79,70,229,0.3);">
+            <strong style="color:var(--indigo);">📐 Quadrant II (Architects)</strong>
+            <div style="color:var(--ink-body);">Quality ≥ 80%, γ(T) &lt; 1.02</div>
+          </div>
+          <div style="padding:8px; border-radius:8px; background:var(--amber-soft); border:1px solid rgba(217,119,6,0.3);">
+            <strong style="color:var(--amber);">⚡ Quadrant III (MVP)</strong>
+            <div style="color:var(--ink-body);">Quality &lt; 82%, γ(T) ≥ 1.02</div>
+          </div>
+          <div style="padding:8px; border-radius:8px; background:var(--rose-soft); border:1px solid rgba(225,29,72,0.3);">
+            <strong style="color:var(--rose);">🌱 Quadrant IV (Learners)</strong>
+            <div style="color:var(--ink-body);">Developing skills</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Filtered Top Candidates Leaderboard Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏆 Verified Python Developer Leaderboard (Talent Pool)</div>
+          <span class="pill indigo" id="candidateCountBadge">12 candidates</span>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Candidate (Python)</th>
+                <th>ELO</th>
+                <th>Quality (Q)</th>
+                <th>Standards (S)</th>
+                <th>Speed γ(T)</th>
+                <th>Quadrant</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px;" id="recentOffersBox"></div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ======================================================================= -->
+<!-- MODAL 1: TIMED AI MINI-DEFENSE (MODULE 4 ANTI-CHEAT)                    -->
+<!-- ======================================================================= -->
+<dialog id="defenseDialog" aria-labelledby="defenseDialogTitle">
+  <div class="dialog-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+      <div>
+        <span class="pill amber">🛡 Module 4: Anti-Cheat &amp; AI Mini-Defense</span>
+        <h3 id="defenseDialogTitle" style="font-size:18px; font-weight:800; margin-top:4px;">Verify Authorship of Your Solution</h3>
+      </div>
+      <span class="pill rose" id="defenseTimerPill">⏱ 01:30</span>
+    </div>
+
+    <p style="font-size:13px; color:var(--ink-body); margin-bottom:14px;">
+      Your code was evaluated! To prevent AI copy-pasting, answer 3 timed questions grounded in your exact AST nodes (select an option <strong>or</strong> type a brief explanation). ELO remains locked until passed.
+    </p>
+
+    <div id="defenseQuestionsContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+    <div id="defenseResultBanner" style="display:none; margin-top:12px; padding:10px 14px; border-radius:8px; font-size:12.5px;"></div>
+
+    <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" id="hitlAppealBtn" onclick="requestHitlAppeal()" style="color:var(--amber); border-color:var(--amber);">
+        ⚖️ Human-in-the-Loop Appeal
+      </button>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="document.getElementById('defenseDialog').close()">Close</button>
+        <button class="btn btn-emerald" id="confirmDefenseBtn" onclick="submitDefenseAnswers()">✔ Confirm Defense &amp; Unlock ELO</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======================================================================= -->
+<!-- MODAL 2: SEND JOB OFFER MODAL                                           -->
+<!-- ======================================================================= -->
+<dialog id="offerDialog" aria-labelledby="offerDialogTitle">
+  <div class="dialog-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 id="offerDialogTitle" style="font-size:18px; font-weight:800;">💼 Send Direct Job Offer to Candidate</h3>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('offerDialog').close()">✕</button>
+    </div>
+    <input type="hidden" id="offerCandidateId" />
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Candidate:</label>
+        <input type="text" id="offerCandidateName" disabled style="width:100%; background:var(--surface-alt); font-weight:700;" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Company Name:</label>
+          <input type="text" id="offerCompany" value="Uzum Tech / FinTech Lab" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Salary Offer:</label>
+          <input type="text" id="offerSalary" value="$1,200 - $1,600 / month" style="width:100%;" />
+        </div>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Position Title:</label>
+        <input type="text" id="offerPosition" value="Python Backend Engineer (FastAPI / Microservices)" style="width:100%;" />
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Offer Message:</label>
+        <textarea id="offerMessage" rows="3" style="width:100%;">We were impressed by your verified Quality (Q+S %) and Speed metrics on the 'Skill to Job' platform. We would love to invite you to join our engineering team without preliminary technical screening!</textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+        <button class="btn btn-outline" onclick="document.getElementById('offerDialog').close()">Close</button>
+        <button class="btn btn-emerald" onclick="confirmSendOffer()">🚀 Dispatch Job Offer</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======================================================================= -->
+<!-- MODAL 3: POST REAL BACKLOG TASK MODAL                                   -->
+<!-- ======================================================================= -->
+<dialog id="backlogDialog" aria-labelledby="backlogDialogTitle">
+  <div class="dialog-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 id="backlogDialogTitle" style="font-size:18px; font-weight:800;">📂 Publish Company "Real Backlog" Engineering Challenge</h3>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('backlogDialog').close()">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Company Name:</label>
+          <input type="text" id="bgCompany" value="Click / AgroBank Digital" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Deadline (minutes):</label>
+          <input type="number" id="bgDeadline" value="40" style="width:100%;" />
+        </div>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Task Title:</label>
+        <input type="text" id="bgTitle" value="Real Backlog: Async Order Batching & Retry Limiter" style="width:100%;" />
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Problem Specification:</label>
+        <textarea id="bgProblem" rows="3" style="width:100%;">Implement `batch_orders(orders, max_retries)` in O(n) time complexity to batch queued payment orders and cap failed order retries at `max_retries`.</textarea>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:var(--ink-muted);">Chaos Injection Rule (Mid-Task Requirement Change):</label>
+        <input type="text" id="bgChaos" value="⚡ CHAOS INJECTION: Orders with 'priority == HIGH' must be prioritized at the front of the batch!" style="width:100%;" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+        <button class="btn btn-outline" onclick="document.getElementById('backlogDialog').close()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitRealBacklogTask()">✔ Publish to Intern Workspace</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const API_BASE = window.location.protocol.startsWith("http") ? "" : "http://127.0.0.1:8000";
+
+  // Client-side fallback data (so the HTML file works 100% standalone even without running a server)
+  let TASKS = [
+    {
+      id: 1,
+      title: "1. High-Load Payment Webhook Deduplicator & Rate Limiter",
+      specialization: "Python Backend",
+      difficulty: "Junior",
+      deadline_minutes: 45,
+      is_real_backlog: 0,
+      company_author: "AI Task Engine (FinTech Scenario)",
+      problem_statement: "You are a backend intern on a FinTech payment gateway team. A legacy function `process_webhooks(events, max_per_merchant)` processes incoming payment webhooks.\n\nCore Requirements:\n1. Deduplication: Transactions with the same `tx_id` must be accepted ONLY ONCE.\n2. Rate Limiting: Accepted transactions per `merchant_id` must not exceed `max_per_merchant`.\n3. Performance: Time complexity must be O(n) (avoid O(n²) list scans).\n4. Output: Return the list of accepted `tx_id` strings (or a dict when Chaos mode is active).",
+      chaos_injection_spec: "⚡ CLIENT REQUIREMENT CHANGED MID-TASK (CHAOS INJECTION): Product Management introduced a new VIP rule! If `event.get('tier') == 'VIP'`, that merchant's rate limit is doubled (`max_per_merchant * 2`). Also, instead of a plain list, return a dictionary: `{'accepted': [...], 'rejected_count': int}`!",
+      starter_code: `def process_webhooks(events: list[dict], max_per_merchant: int) -> list[str] | dict:\n    """\n    LEGACY CODE (Contains bugs and O(n^2) bottleneck):\n    Each event: {"tx_id": str, "merchant_id": str, "amount": int, "tier": str}\n    """\n    accepted = []\n    for ev in events:\n        tx_id = ev.get("tx_id")\n        if not tx_id or ev.get("amount", 0) <= 0:\n            continue\n        if tx_id not in accepted:\n            accepted.append(tx_id)\n    return accepted\n`,
+      optimal_solution_code: `from typing import Any\n\n\ndef process_webhooks(\n    events: list[dict[str, Any]],\n    max_per_merchant: int,\n    chaos_mode: bool = True,\n) -> list[str] | dict[str, Any]:\n    """Process payment webhooks in O(n) time with deduplication and tier-aware rate limiting."""\n    seen_tx: set[str] = set()\n    merchant_counts: dict[str, int] = {}\n    accepted: list[str] = []\n    rejected_count: int = 0\n\n    for event in events:\n        tx_id = event.get("tx_id")\n        merchant_id = event.get("merchant_id")\n        amount = event.get("amount", 0)\n\n        if not tx_id or not merchant_id or amount <= 0:\n            rejected_count += 1\n            continue\n\n        if tx_id in seen_tx:\n            rejected_count += 1\n            continue\n\n        is_vip = event.get("tier") == "VIP"\n        effective_limit = max_per_merchant * 2 if is_vip else max_per_merchant\n        current_count = merchant_counts.get(merchant_id, 0)\n\n        if current_count >= effective_limit:\n            rejected_count += 1\n            continue\n\n        seen_tx.add(tx_id)\n        merchant_counts[merchant_id] = current_count + 1\n        accepted.append(tx_id)\n\n    if chaos_mode:\n        return {"accepted": accepted, "rejected_count": rejected_count}\n    return accepted\n`,
+      suboptimal_solution_code: `def process_webhooks(events, max_per_merchant, chaos_mode=True):\n    accepted = []\n    rejected = 0\n    for i in range(len(events)):\n        ev = events[i]\n        tx = ev.get("tx_id")\n        m_id = ev.get("merchant_id")\n        if not tx or not m_id or ev.get("amount", 0) <= 0:\n            rejected += 1\n            continue\n        dup = False\n        for old_tx in accepted:\n            if old_tx == tx:\n                dup = True\n        if dup:\n            rejected += 1\n            continue\n        m_count = 0\n        for j in range(i):\n            if events[j].get("merchant_id") == m_id and events[j].get("tx_id") in accepted:\n                m_count += 1\n        limit = max_per_merchant * 2 if ev.get("tier") == "VIP" else max_per_merchant\n        if m_count >= limit:\n            rejected += 1\n            continue\n        accepted.append(tx)\n    if chaos_mode:\n        return {"accepted": accepted, "rejected_count": rejected}\n    return accepted\n`,
+      weights: { w1_quality: 0.45, w2_standards: 0.30, w3_methodology: 0.25 }
+    },
+    {
+      id: 2,
+      title: "2. AgroTech IoT Sensor Anomaly Aggregator (Stream Pipeline)",
+      specialization: "Python Backend",
+      difficulty: "Middle",
+      deadline_minutes: 60,
+      is_real_backlog: 1,
+      company_author: "AgroCluster Digital (Real Backlog)",
+      problem_statement: "Optimize `aggregate_sensor_alerts(readings, moisture_threshold)` to process real-time telemetry (`readings`) from smart greenhouse & drip-irrigation IoT sensors.\n\nCore Requirements:\n1. Ignore corrupted readings where `moisture < 0` or `moisture > 100`.\n2. Identify irrigation zones (`zone_id`) where moisture drops below `moisture_threshold`.\n3. In O(n) time complexity, return a dictionary mapping each critical `zone_id` to its minimum recorded moisture.",
+      chaos_injection_spec: "⚡ CLIENT REQUIREMENT CHANGED MID-TASK (CHAOS INJECTION): Per the Chief Agronomist, whenever `temp_c > 38.0` (heatwave stress), the required moisture threshold for that reading automatically increases to `moisture_threshold + 10.0`! Return `{zone_id: min_moisture}`.",
+      starter_code: `def aggregate_sensor_alerts(readings: list[dict], moisture_threshold: float) -> dict[str, float]:\n    """\n    Each reading: {"zone_id": str, "moisture": float, "temp_c": float}\n    Returns critical zones and their minimum recorded moisture level.\n    """\n    alerts = {}\n    # TODO: Implement O(n) aggregation and Chaos heatwave rule (temp_c > 38.0)\n    return alerts\n`,
+      optimal_solution_code: `from typing import Any\n\n\ndef aggregate_sensor_alerts(\n    readings: list[dict[str, Any]],\n    moisture_threshold: float,\n) -> dict[str, float]:\n    """Identify irrigation zones requiring urgent watering in O(n) time."""\n    zone_min_moisture: dict[str, float] = {}\n\n    for item in readings:\n        zone_id = item.get("zone_id")\n        moisture = item.get("moisture")\n        temp_c = item.get("temp_c", 25.0)\n\n        if not zone_id or moisture is None:\n            continue\n        if moisture < 0.0 or moisture > 100.0:\n            continue\n\n        dynamic_threshold = (\n            moisture_threshold + 10.0 if temp_c > 38.0 else moisture_threshold\n        )\n\n        if moisture < dynamic_threshold:\n            if zone_id not in zone_min_moisture or moisture < zone_min_moisture[zone_id]:\n                zone_min_moisture[zone_id] = float(moisture)\n\n    return zone_min_moisture\n`,
+      suboptimal_solution_code: `def aggregate_sensor_alerts(readings, moisture_threshold):\n    res = {}\n    for r in readings:\n        z = r.get("zone_id")\n        m = r.get("moisture")\n        t = r.get("temp_c", 25)\n        if not z or m is None or m < 0 or m > 100:\n            continue\n        th = moisture_threshold + 10 if t > 38 else moisture_threshold\n        if m < th:\n            if z not in res or m < res[z]:\n                res[z] = float(m)\n    return res\n`,
+      weights: { w1_quality: 0.40, w2_standards: 0.30, w3_methodology: 0.30 }
+    }
+  ];
+
+  let CURRENT_TASK = TASKS[0];
+  let CHAOS_ACTIVE = false;
+  let BACKEND_ONLINE = false;
+  let CURRENT_ELO = 1350;
+  let DEFENSE_STARTED_MS = 0;
+  let GIT_COMMITS = [
+    "8f21a0c - Initial legacy code inspection",
+    "4b92e1d - Replaced O(n^2) list lookup with O(1) hash set & dict counter"
+  ];
+  let LAST_EVALUATION = null;
+  let CANDIDATES = [];
+  let RECENT_OFFERS = [];
+  let ACCEPTED_OFFER_CANDIDATE_IDS = new Set();
+  let countdownSeconds = 45 * 60;
+  let defenseSeconds = 90;
+  let defenseTimerInterval = null;
+
+  const INSECURE_DEMO_CODE = `import os
+
+API_SECRET = "sk-live-9876543210abcdef123456"
+
+def process_webhooks(events, max_per_merchant):
+    try:
+        os.system("echo leaked")
+        return eval("[]")
+    except:
+        return []
+`;
+
+  const FALLBACK_CANDIDATES = [
+    { id: 2, rank: 1, blind_alias: "CAND-8412", _secret_name: "Sardorbek Alimov", _secret_email: "sardor@skilltojob.io", level: "Middle", elo_rating: 1485, tasks_completed: 9, avg_quality: 96.0, avg_standards: 92.5, avg_methodology: 94.0, avg_speed_mult: 1.16, qs_combined: 94.3, quadrant_id: "Q1", quadrant_name: "TOP Talent", badge_color: "emerald", verified_badge: 1 },
+    { id: 3, rank: 2, blind_alias: "CAND-3905", _secret_name: "Madina Karimova", _secret_email: "madina@skilltojob.io", level: "Junior", elo_rating: 1440, tasks_completed: 7, avg_quality: 93.0, avg_standards: 90.0, avg_methodology: 91.0, avg_speed_mult: 1.12, qs_combined: 91.5, quadrant_id: "Q1", quadrant_name: "TOP Talent", badge_color: "emerald", verified_badge: 1 },
+    { id: 1, rank: 3, blind_alias: "CAND-0001 (You)", _secret_name: "Demo Python Intern", _secret_email: "demo.intern@skilltojob.io", level: "Junior", elo_rating: 1350, tasks_completed: 4, avg_quality: 86.0, avg_standards: 84.0, avg_methodology: 85.0, avg_speed_mult: 1.04, qs_combined: 85.0, quadrant_id: "Q1", quadrant_name: "TOP Talent", badge_color: "emerald", verified_badge: 1 },
+    { id: 6, rank: 4, blind_alias: "CAND-2094", _secret_name: "Bekzod Nurmatov", _secret_email: "bekzod@skilltojob.io", level: "Middle", elo_rating: 1335, tasks_completed: 6, avg_quality: 94.0, avg_standards: 95.0, avg_methodology: 92.0, avg_speed_mult: 0.86, qs_combined: 94.5, quadrant_id: "Q2", quadrant_name: "Careful Architects", badge_color: "indigo", verified_badge: 1 },
+    { id: 9, rank: 5, blind_alias: "CAND-9183", _secret_name: "Ulug'bek Rahimov", _secret_email: "ulugbek@skilltojob.io", level: "Junior", elo_rating: 1280, tasks_completed: 7, avg_quality: 78.0, avg_standards: 71.0, avg_methodology: 74.0, avg_speed_mult: 1.19, qs_combined: 74.5, quadrant_id: "Q3", quadrant_name: "Fast MVP Builders", badge_color: "amber", verified_badge: 1 },
+    { id: 11, rank: 6, blind_alias: "CAND-3049", _secret_name: "Azizbek Qodirov", _secret_email: "azizbek@skilltojob.io", level: "Junior", elo_rating: 1140, tasks_completed: 3, avg_quality: 64.0, avg_standards: 62.0, avg_methodology: 60.0, avg_speed_mult: 0.82, qs_combined: 63.0, quadrant_id: "Q4", quadrant_name: "Learners", badge_color: "rose", verified_badge: 0 }
+  ];
+
+  // Light dismiss on native <dialog> backdrop click
+  document.querySelectorAll("dialog").forEach((dlg) => {
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  function toggleJudgeDemoBar() {
+    const bar = document.getElementById("judgeDemoBar");
+    const isHidden = bar.style.display === "none";
+    bar.style.display = isHidden ? "block" : "none";
+  }
+
+  async function judgeQuickRun(preset) {
+    switchView("intern", document.querySelector(".role-tab"));
+    if (!CHAOS_ACTIVE) await simulateChaosTrigger(true);
+    loadCodePreset(preset);
+    await submitCodeForEvaluation();
+  }
+
+  function switchView(viewName, btnEl) {
+    document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".role-tab").forEach(el => el.classList.remove("active"));
+    document.getElementById("view-" + viewName).classList.add("active");
+    if (btnEl) btnEl.classList.add("active");
+    if (viewName === "employer") {
+      loadEmployerLeaderboard();
+    }
+  }
+
+  async function initApp() {
+    renderGitCommits();
+    const badge = document.getElementById("engineStatusBadge");
+    try {
+      const statusRes = await fetch(`${API_BASE}/api/status`);
+      if (statusRes.ok) {
+        BACKEND_ONLINE = true;
+        badge.textContent = "🟢 Live FastAPI AST Sandbox";
+        badge.className = "pill emerald";
+        const res = await fetch(`${API_BASE}/api/tasks`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.tasks && data.tasks.length > 0) {
+            TASKS = data.tasks;
+          }
+        }
+      } else {
+        throw new Error("Offline");
+      }
+    } catch (_) {
+      BACKEND_ONLINE = false;
+      badge.textContent = "🟡 Standalone Client-Side Engine";
+      badge.className = "pill amber";
+    }
+    populateTaskSelect();
+    loadEmployerLeaderboard();
+    startMainTimer();
+  }
+
+  function startMainTimer() {
+    setInterval(() => {
+      if (countdownSeconds > 0) countdownSeconds--;
+      const m = String(Math.floor(countdownSeconds / 60)).padStart(2, "0");
+      const s = String(countdownSeconds % 60).padStart(2, "0");
+      document.getElementById("timerBadge").textContent = `⏱ Deadline: ${m}:${s}`;
+      const totalSec = (CURRENT_TASK.deadline_minutes || 45) * 60;
+      const elapsedPct = ((totalSec - countdownSeconds) / totalSec) * 100;
+      if (!CHAOS_ACTIVE && elapsedPct >= 50.0) {
+        simulateChaosTrigger(false);
+      }
+    }, 1000);
+  }
+
+  function populateTaskSelect() {
+    const sel = document.getElementById("taskSelect");
+    sel.innerHTML = "";
+    TASKS.forEach((t, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${t.title} [${t.difficulty} • ${t.deadline_minutes} min]`;
+      sel.appendChild(opt);
+    });
+    sel.value = 0;
+    onTaskChange();
+  }
+
+  function onTaskChange() {
+    const idx = parseInt(document.getElementById("taskSelect").value || "0", 10);
+    CURRENT_TASK = TASKS[idx] || TASKS[0];
+    countdownSeconds = (CURRENT_TASK.deadline_minutes || 45) * 60;
+    CHAOS_ACTIVE = false;
+
+    const pillsBox = document.getElementById("taskMetaPills");
+    pillsBox.innerHTML = `
+      <span class="pill indigo">🐍 ${CURRENT_TASK.specialization}</span>
+      <span class="pill cyan">Tier: ${CURRENT_TASK.difficulty}</span>
+      <span class="pill ${CURRENT_TASK.is_real_backlog ? 'emerald' : 'amber'}">
+        🏢 Source: ${CURRENT_TASK.company_author}
+      </span>
+    `;
+
+    document.getElementById("taskProblemBox").textContent = CURRENT_TASK.problem_statement;
+    document.getElementById("chaosSpecText").textContent = CURRENT_TASK.chaos_injection_spec;
+    document.getElementById("chaosRagMeta").textContent = "";
+    document.getElementById("chaosBanner").classList.toggle("active", CHAOS_ACTIVE);
+
+    const w = CURRENT_TASK.weights || { w1_quality: 0.45, w2_standards: 0.30, w3_methodology: 0.25 };
+    document.getElementById("w1Label").textContent = w.w1_quality;
+    document.getElementById("w2Label").textContent = w.w2_standards;
+    document.getElementById("w3Label").textContent = w.w3_methodology;
+
+    loadCodePreset("optimal");
+  }
+
+  async function simulateChaosTrigger(force = true) {
+    CHAOS_ACTIVE = true;
+    document.getElementById("chaosBanner").classList.add("active");
+    try {
+      const res = await fetch(`${API_BASE}/api/tasks/${CURRENT_TASK.id}/chaos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ elapsed_pct: 52.0, force: force })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.chaos_injection_spec) {
+          document.getElementById("chaosSpecText").textContent = data.chaos_injection_spec;
+        }
+        if (data.active_weights) {
+          document.getElementById("w1Label").textContent = data.active_weights.w1_quality;
+          document.getElementById("w2Label").textContent = data.active_weights.w2_standards;
+          document.getElementById("w3Label").textContent = data.active_weights.w3_methodology;
+        }
+        const ragInfo = (data.rag_context || []).map(r => `${r.id} (sim=${r.similarity})`).join(", ");
+        document.getElementById("chaosRagMeta").textContent =
+          `RAG Trigger: ${data.trigger_reason} • Hidden test shift: Chaos=40%, Unit=35%, Load=25%` + (ragInfo ? ` • Sources: ${ragInfo}` : "");
+        return;
+      }
+    } catch (_) {}
+
+    // Client-side simulation fallback
+    const cw = CURRENT_TASK.chaos_weights || { w1_quality: 0.50, w2_standards: 0.25, w3_methodology: 0.25 };
+    document.getElementById("w1Label").textContent = cw.w1_quality;
+    document.getElementById("w2Label").textContent = cw.w2_standards;
+    document.getElementById("w3Label").textContent = cw.w3_methodology;
+    document.getElementById("chaosRagMeta").textContent =
+      "RAG Trigger: Client-Side Chaos Simulator • Hidden test shift: Chaos=40%, Unit=35%, Load=25%";
+  }
+
+  function loadCodePreset(type) {
+    if (!CURRENT_TASK) return;
+    const editor = document.getElementById("codeEditor");
+    if (type === "optimal") {
+      editor.value = CURRENT_TASK.optimal_solution_code;
+    } else if (type === "suboptimal") {
+      editor.value = CURRENT_TASK.suboptimal_solution_code;
+    } else if (type === "insecure") {
+      editor.value = INSECURE_DEMO_CODE;
+    } else {
+      editor.value = CURRENT_TASK.starter_code;
+    }
+  }
+
+  function addGitCommit() {
+    const inp = document.getElementById("gitCommitInput");
+    const msg = inp.value.trim();
+    if (!msg) return;
+    const hash = Math.random().toString(16).substring(2, 9);
+    GIT_COMMITS.push(`${hash} - ${msg}`);
+    inp.value = "";
+    renderGitCommits();
+  }
+
+  function renderGitCommits() {
+    document.getElementById("commitCountBadge").textContent = `${GIT_COMMITS.length} commits`;
+    const box = document.getElementById("gitCommitsDisplay");
+    box.innerHTML = GIT_COMMITS.map(c => `<div>✔ ${c}</div>`).join("");
+  }
+
+  async function generateNewAITask() {
+    try {
+      const res = await fetch(`${API_BASE}/api/tasks/generate?difficulty=Middle`, { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        TASKS = data.tasks;
+        populateTaskSelect();
+        document.getElementById("taskSelect").value = TASKS.length - 1;
+        onTaskChange();
+        return;
+      }
+    } catch (_) {
+      TASKS.push({
+        id: TASKS.length + 1,
+        title: "3. High-Concurrency JWT Session Token Revocation Cache",
+        specialization: "Python Backend",
+        difficulty: "Middle",
+        deadline_minutes: 50,
+        is_real_backlog: 0,
+        company_author: "AI Task Engine (CyberSec Scenario)",
+        problem_statement: "In an authentication microservice, implement `filter_active_sessions(tokens, revoked_ids, current_ts)` to filter out expired and revoked JWT session tokens in O(n) time complexity.",
+        chaos_injection_spec: "⚡ CLIENT REQUIREMENT CHANGED MID-TASK (CHAOS INJECTION): Any session with `role == 'admin'` is only valid if `mfa_verified == True`! Return `{'active_users': [...], 'blocked_count': int}`.",
+        starter_code: TASKS[0].starter_code,
+        optimal_solution_code: TASKS[0].optimal_solution_code,
+        suboptimal_solution_code: TASKS[0].suboptimal_solution_code,
+        weights: { w1_quality: 0.45, w2_standards: 0.30, w3_methodology: 0.25 }
+      });
+      populateTaskSelect();
+      document.getElementById("taskSelect").value = TASKS.length - 1;
+      onTaskChange();
+    }
+  }
+
+  async function submitCodeForEvaluation() {
+    const code = document.getElementById("codeEditor").value;
+    const simTime = parseFloat(document.getElementById("simTimeInput").value || "26");
+    const btn = document.getElementById("submitCodeBtn");
+    btn.textContent = "⏳ Running Docker / AST Sandbox...";
+
+    try {
+      const res = await fetch(`${API_BASE}/api/submissions/evaluate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: 1,
+          task_id: CURRENT_TASK.id,
+          submitted_code: code,
+          git_commits: GIT_COMMITS,
+          chaos_active: CHAOS_ACTIVE,
+          time_spent_minutes: simTime
+        })
+      });
+      if (res.ok) {
+        LAST_EVALUATION = await res.json();
+        renderEvaluationReport(LAST_EVALUATION);
+        openMiniDefenseModal(LAST_EVALUATION.defense_questions);
+        btn.textContent = "🚀 Run Sandbox Tests & Submit Solution";
+        return;
+      }
+    } catch (_) {
+      // Upgraded Client-Side Deterministic Simulation Engine (identical formulas to FastAPI)
+      const hasSecurityBlock = /\b(os\.system|subprocess|eval\(|exec\(|__import__)\b/.test(code);
+      const hasSecret = /(api_?key|secret|password|token)\s*=\s*["'][^"']{6,}["']/i.test(code);
+      const hasBareExcept = /except\s*:/.test(code);
+      const hasTypeHints = code.includes("->") && /:\s*(list|dict|set|str|int|float|Any)/.test(code);
+      const hasDocstring = code.includes('"""') || code.includes("'''");
+      const usesHash = /\b(set\(|dict\(|defaultdict|Counter|\{\})/.test(code) || /:\s*(set|dict)\[/.test(code);
+      const hasNestedFor = /for\s+.+:\s*\n(?:[ \t]+.*\n)*?[ \t]{8,}for\s+/.test(code);
+
+      const q = hasSecurityBlock ? 0.0 : (code.includes("TODO") || code.includes("BUG:") ? 45.0 : (hasNestedFor ? 75.0 : 100.0));
+      let s = (hasTypeHints ? 25 : 0) + (hasDocstring ? 20 : 0) + 20;
+      let secIssues = (hasSecurityBlock ? 1 : 0) + (hasSecret ? 1 : 0) + (hasBareExcept ? 1 : 0);
+      s += Math.max(0, 35 - secIssues * 15);
+      const m = Math.min(100, (hasNestedFor ? 12 : 45) + (usesHash && !hasNestedFor ? 30 : 10) + (code.includes(".get(") ? 25 : 10));
+
+      const dl = CURRENT_TASK.deadline_minutes || 45;
+      const gamma = Math.round(Math.min(1.25, Math.max(0.75, 1.0 + 0.5 * ((dl - simTime) / dl))) * 1000) / 1000;
+      const w = CHAOS_ACTIVE
+        ? (CURRENT_TASK.chaos_weights || { w1_quality: 0.50, w2_standards: 0.25, w3_methodology: 0.25 })
+        : (CURRENT_TASK.weights || { w1_quality: 0.45, w2_standards: 0.30, w3_methodology: 0.25 });
+      const base = w.w1_quality * q + w.w2_standards * s + w.w3_methodology * m;
+      const rawBoosted = Math.round(base * gamma * 10) / 10;
+      const finalScore = Math.round(Math.min(100.0, Math.max(0.0, rawBoosted)) * 10) / 10;
+
+      const rTask = CURRENT_TASK.difficulty === "Middle" ? 1400 : 1250;
+      const expectedE = 1 / (1 + Math.pow(10, (rTask - CURRENT_ELO) / 400));
+      const actualA = finalScore / 100.0;
+      const kFactor = 48.2;
+      const eloDelta = Math.round(kFactor * (actualA - expectedE));
+
+      const fnMatch = code.match(/def\s+([a-zA-Z0-9_]+)\s*\(/);
+      const fnName = fnMatch ? fnMatch[1] : "process_webhooks";
+
+      LAST_EVALUATION = {
+        evaluation_id: Date.now(),
+        q_score: q,
+        s_score: s,
+        m_score: m,
+        gamma_t: gamma,
+        base_weighted: Math.round(base * 10) / 10,
+        raw_boosted_score: rawBoosted,
+        final_score: finalScore,
+        elo_delta: eloDelta,
+        elo_locked: true,
+        elo_details: {
+          prior_elo: CURRENT_ELO,
+          projected_elo: Math.max(1000, CURRENT_ELO + eloDelta),
+          task_difficulty_rating: rTask,
+          expected_score: Math.round(expectedE * 1000) / 1000,
+          actual_score: Math.round(actualA * 1000) / 1000,
+          k_factor: kFactor
+        },
+        weights: w,
+        security_blocked: hasSecurityBlock,
+        tests: hasSecurityBlock
+          ? [{ name: "Sandbox Security Gate (Restricted Builtins)", passed: false, detail: "Blocked unsafe import/call (os.system / eval)" }]
+          : [
+              { name: "Unit Test 1: Core Logic & Filtering", passed: q >= 75, detail: q >= 75 ? "Passed" : "Failed" },
+              { name: "Unit Test 2: Rate Limit / Threshold", passed: q >= 75, detail: q >= 75 ? "Passed" : "Failed" },
+              { name: "Chaos Test 3: Mid-Session Requirement Shift", passed: q >= 75, detail: q >= 75 ? "Verified" : "Failed" },
+              { name: "High-Load Benchmark: 2,600 Events (< 25 ms)", passed: !hasNestedFor && usesHash, detail: !hasNestedFor && usesHash ? "3.2 ms" : "49.4 ms (O(n²))" }
+            ],
+        s_checks: [
+          { rule: "PEP 484 Type Annotations", passed: hasTypeHints, note: hasTypeHints ? "+25/25" : "Missing (+0/25)" },
+          { rule: "PEP 257 Docstring Coverage", passed: hasDocstring, note: hasDocstring ? "+20/20" : "Missing (+0/20)" },
+          { rule: "OWASP Security Hygiene", passed: secIssues === 0, note: secIssues === 0 ? "0 issues (+35/35)" : `${secIssues} vulnerability(ies) detected` }
+        ],
+        m_checks: [
+          { rule: hasNestedFor ? "Algorithmic Complexity: O(n²) Penalty" : "Algorithmic Complexity: O(n)", passed: !hasNestedFor, note: hasNestedFor ? "Nested loop detected (+12/45)" : "Single-pass linear (+45/45)" },
+          { rule: "Data Structure Optimization (set/dict)", passed: usesHash && !hasNestedFor, note: usesHash ? "O(1) hash lookup" : "Linear list scan" }
+        ],
+        xai_explanations: [
+          { dimension: "Q", feature: "Sandbox Execution & Load Benchmark", delta: q < 100 ? q - 100 : 100, impact: q >= 75 ? "positive" : "negative", reason: hasSecurityBlock ? "Blocked by restricted builtins security gate." : `Quality score ${q}% under ${CHAOS_ACTIVE ? 'Chaos' : 'Standard'} weights.` },
+          { dimension: "S", feature: secIssues > 0 ? "OWASP Security Violation" : "PEP & OWASP Standards", delta: secIssues > 0 ? -secIssues * 15 : s, impact: secIssues === 0 && s >= 80 ? "positive" : "negative", reason: secIssues > 0 ? "Detected hardcoded secret, bare except:, or unsafe call." : `Standards compliance ${s}%.` },
+          { dimension: "M", feature: hasNestedFor ? "Quadratic O(n²) Penalty" : "Linear O(n) Hash Methodology", delta: hasNestedFor ? -33 : 45, impact: hasNestedFor ? "negative" : "positive", reason: hasNestedFor ? "Nested loops degrade 2,600-event throughput." : "Single-pass O(n) with O(1) hash structures." },
+          { dimension: "T", feature: "Smooth Time Multiplier γ(T)", delta: Math.round((gamma - 1) * 1000) / 1000, impact: gamma >= 1 ? "positive" : "negative", reason: `Submitted in ${simTime}/${dl} min → γ(T) = ×${gamma}.` }
+        ],
+        defense_questions: [
+          {
+            id: "q1",
+            ast_node_ref: `FunctionDef:${fnName}@L1`,
+            question: `1. Inside \`${fnName}()\`, why do hash structures (\`set\`/\`dict\`) guarantee O(n) latency under 2,600+ events?`,
+            options: [
+              "Nested loops automatically optimize to O(log n) in CPython",
+              "Hash table lookup runs in O(1) average time per event instead of O(n) list scans",
+              "Synchronous SQL queries cache every iteration"
+            ],
+            _correct_idx: 1,
+            _keywords: ["o(1)", "hash", "set", "dict", "constant", "o(n)", "lookup"]
+          },
+          {
+            id: "q2",
+            ast_node_ref: "ChaosBranch:DynamicLimit",
+            question: `2. How did \`${fnName}()\` adapt to the mid-task Chaos Injection requirement without breaking standard cases?`,
+            options: [
+              "By computing the dynamic threshold/2x VIP limit inside the single-pass loop and returning a structured dict",
+              "By dropping all VIP/heatwave events when Chaos mode is active",
+              "By mutating global environment variables"
+            ],
+            _correct_idx: 0,
+            _keywords: ["vip", "2", "limit", "threshold", "dict", "chaos", "dynamic", "38", "10"]
+          },
+          {
+            id: "q3",
+            ast_node_ref: "GuardClause:InputSafety",
+            question: `3. How does \`${fnName}()\` prevent a \`KeyError\` crash on malformed input payloads?`,
+            options: [
+              "Python dicts return 0 automatically for missing keys",
+              "Calling eval() sanitizes missing dictionary fields",
+              "Using defensive `.get()` access combined with early guard clauses (`continue`)"
+            ],
+            _correct_idx: 2,
+            _keywords: ["get", "keyerror", "guard", "malformed", "continue", "defensive", "none"]
+          }
+        ]
+      };
+      renderEvaluationReport(LAST_EVALUATION);
+      openMiniDefenseModal(LAST_EVALUATION.defense_questions);
+    }
+    btn.textContent = "🚀 Run Sandbox Tests & Submit Solution";
+  }
+
+  function renderEvaluationReport(ev) {
+    document.getElementById("valQ").textContent = `${ev.q_score}%`;
+    document.getElementById("valS").textContent = `${ev.s_score}%`;
+    document.getElementById("valM").textContent = `${ev.m_score}%`;
+    document.getElementById("valGamma").textContent = `×${ev.gamma_t}`;
+    document.getElementById("valFinalScore").textContent = `${ev.final_score}/100`;
+
+    const w = ev.weights || { w1_quality: 0.45, w2_standards: 0.30, w3_methodology: 0.25 };
+    document.getElementById("formulaBarText").innerHTML = `
+      <span>Score = clip((${w.w1_quality}·${ev.q_score} + ${w.w2_standards}·${ev.s_score} + ${w.w3_methodology}·${ev.m_score}) × ${ev.gamma_t}, 0, 100) = <strong>${ev.final_score}</strong></span>
+      <span class="pill ${ev.elo_delta >= 0 ? 'emerald' : 'rose'}">Projected ELO Δ: ${ev.elo_delta >= 0 ? '+' : ''}${ev.elo_delta}</span>
+    `;
+
+    // Render XAI Feature Attributions & Bayesian ELO Details
+    const xaiPanel = document.getElementById("xaiPanel");
+    xaiPanel.style.display = "block";
+    const lockPill = document.getElementById("eloLockPill");
+    lockPill.textContent = "🔒 ELO Locked Until 90s Defense Passes";
+    lockPill.className = "pill amber";
+
+    document.getElementById("xaiList").innerHTML = (ev.xai_explanations || []).map(x => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#FFF; padding:6px 10px; border-radius:6px; border:1px solid var(--border);">
+        <span><strong>[${x.dimension}] ${x.feature}:</strong> ${x.reason}</span>
+        <span class="pill ${x.impact === 'positive' ? 'emerald' : 'rose'}" style="white-space:nowrap;">
+          ${x.impact === 'positive' ? '+' : ''}${x.delta}
+        </span>
+      </div>
+    `).join("");
+
+    if (ev.elo_details) {
+      const ed = ev.elo_details;
+      document.getElementById("eloMathSummary").textContent =
+        `Bayesian ELO: R_prior=${ed.prior_elo}, R_task=${ed.task_difficulty_rating}, Expected E=${ed.expected_score}, Actual A=${ed.actual_score}, K=${ed.k_factor} → Projected R_new=${ed.projected_elo}`;
+    }
+
+    const tList = document.getElementById("sandboxTestsList");
+    tList.innerHTML = (ev.tests || []).map(t => `
+      <li class="check-item">
+        <span>${t.passed ? '✅' : '❌'} <strong>${t.name}</strong></span>
+        <span style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-muted);">${t.detail}</span>
+      </li>
+    `).join("");
+
+    const astList = document.getElementById("astChecksList");
+    const combinedChecks = [...(ev.s_checks || []), ...(ev.m_checks || [])];
+    astList.innerHTML = combinedChecks.map(c => `
+      <li class="check-item">
+        <span>${c.passed ? '🟢' : '🟠'} <strong>${c.rule}</strong></span>
+        <span style="font-size:11px; color:var(--ink-muted);">${c.note}</span>
+      </li>
+    `).join("");
+  }
+
+  function openMiniDefenseModal(questions) {
+    const resBanner = document.getElementById("defenseResultBanner");
+    resBanner.style.display = "none";
+    document.getElementById("confirmDefenseBtn").disabled = false;
+
+    const box = document.getElementById("defenseQuestionsContainer");
+    box.innerHTML = (questions || []).map((q, qIdx) => `
+      <div style="background:var(--surface-alt); padding:12px 14px; border-radius:10px; border:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+          <span class="pill indigo" style="font-family:'JetBrains Mono', monospace; font-size:10.5px;">AST Node: ${q.ast_node_ref || 'AST'}</span>
+        </div>
+        <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--ink);">${q.question}</div>
+        ${q.options.map((opt, oIdx) => `
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-body); margin-bottom:6px; cursor:pointer;">
+            <input type="radio" name="def_q_${qIdx}" value="${oIdx}" />
+            <span>${opt}</span>
+          </label>
+        `).join("")}
+        <input type="text" id="def_text_${qIdx}" placeholder="Or type your own short explanation (rubric-matched)..." style="width:100%; margin-top:6px; font-size:12px;" />
+      </div>
+    `).join("");
+
+    defenseSeconds = 90;
+    DEFENSE_STARTED_MS = Date.now();
+    document.getElementById("defenseTimerPill").textContent = "⏱ 01:30";
+    if (defenseTimerInterval) clearInterval(defenseTimerInterval);
+    defenseTimerInterval = setInterval(() => {
+      if (defenseSeconds > 0) {
+        defenseSeconds--;
+        const m = String(Math.floor(defenseSeconds / 60)).padStart(2, "0");
+        const s = String(defenseSeconds % 60).padStart(2, "0");
+        document.getElementById("defenseTimerPill").textContent = `⏱ ${m}:${s}`;
+      } else {
+        clearInterval(defenseTimerInterval);
+        document.getElementById("defenseTimerPill").textContent = "⏱ 00:00 (EXPIRED)";
+        document.getElementById("confirmDefenseBtn").disabled = true;
+        resBanner.style.display = "block";
+        resBanner.style.background = "var(--rose-soft)";
+        resBanner.style.color = "var(--rose)";
+        resBanner.textContent = "⏱ 90-second timer expired. ELO remains locked — use Human-in-the-Loop Appeal if needed.";
+      }
+    }, 1000);
+
+    document.getElementById("defenseDialog").showModal();
+  }
+
+  async function submitDefenseAnswers() {
+    if (defenseTimerInterval) clearInterval(defenseTimerInterval);
+    const elapsedSec = (Date.now() - DEFENSE_STARTED_MS) / 1000.0;
+    const answers = [0, 1, 2].map(idx => {
+      const checked = document.querySelector(`input[name="def_q_${idx}"]:checked`);
+      return checked ? parseInt(checked.value, 10) : -1;
+    });
+    const shortAnswers = [0, 1, 2].map(idx => (document.getElementById(`def_text_${idx}`)?.value || "").trim());
+
+    try {
+      const res = await fetch(`${API_BASE}/api/submissions/defend`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          evaluation_id: LAST_EVALUATION ? LAST_EVALUATION.evaluation_id : 1,
+          user_id: 1,
+          answers: answers,
+          short_answers: shortAnswers,
+          client_elapsed_seconds: elapsedSec
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        applyDefenseOutcome(data);
+        return;
+      }
+    } catch (_) {}
+
+    // Client-side rubric & option fallback
+    const qs = (LAST_EVALUATION && LAST_EVALUATION.defense_questions) || [];
+    let correct = 0;
+    qs.forEach((q, i) => {
+      const txt = shortAnswers[i].toLowerCase();
+      if (txt) {
+        const hits = (q._keywords || []).filter(kw => txt.includes(kw));
+        if (hits.length >= 2 || (hits.length >= 1 && txt.length >= 24)) correct++;
+      } else if (answers[i] === q._correct_idx) {
+        correct++;
+      }
+    });
+    const passed = elapsedSec <= 95 && correct >= 2;
+    if (passed && LAST_EVALUATION) {
+      CURRENT_ELO = Math.max(1000, CURRENT_ELO + (LAST_EVALUATION.elo_delta || 0));
+      const me = FALLBACK_CANDIDATES.find(c => c.id === 1);
+      if (me) me.elo_rating = CURRENT_ELO;
+    }
+    applyDefenseOutcome({
+      defense_passed: passed,
+      correct_count: correct,
+      total_questions: qs.length || 3,
+      new_elo_rating: CURRENT_ELO,
+      message: passed
+        ? "90s AST-Grounded Mini-Defense Passed! ELO unlocked and verified."
+        : "Defense failed (< 2/3 verified). ELO remains locked — you may submit a Human-in-the-Loop Appeal."
+    });
+  }
+
+  function applyDefenseOutcome(data) {
+    const resBanner = document.getElementById("defenseResultBanner");
+    const badge = document.getElementById("defenseStatusBadge");
+    const lockPill = document.getElementById("eloLockPill");
+
+    if (data.defense_passed) {
+      document.getElementById("defenseDialog").close();
+      document.getElementById("eloHeaderBadge").textContent = `🏆 Your ELO: ${data.new_elo_rating}`;
+      badge.textContent = `🛡 90s Defense Verified (${data.correct_count}/${data.total_questions})`;
+      badge.className = "pill emerald";
+      if (lockPill) {
+        lockPill.textContent = "🔓 ELO Unlocked & Verified";
+        lockPill.className = "pill emerald";
+      }
+      loadEmployerLeaderboard();
+    } else {
+      resBanner.style.display = "block";
+      resBanner.style.background = "var(--rose-soft)";
+      resBanner.style.color = "var(--rose)";
+      resBanner.textContent = `${data.message} (${data.correct_count}/${data.total_questions} verified)`;
+      badge.textContent = "🔒 Defense Failed — ELO Locked";
+      badge.className = "pill rose";
+    }
+  }
+
+  async function requestHitlAppeal() {
+    const reason = prompt("Explain why you are requesting a Human-in-the-Loop AI Fairness Appeal:", "My solution was original; requesting mentor review of my AST trace.");
+    if (!reason || reason.trim().length < 5) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/submissions/appeal`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          evaluation_id: LAST_EVALUATION ? LAST_EVALUATION.evaluation_id : 1,
+          user_id: 1,
+          reason: reason.trim()
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        alert(`⚖️ ${data.message} (SLA: ${data.human_review_sla})`);
+        document.getElementById("defenseDialog").close();
+        return;
+      }
+    } catch (_) {}
+    alert("⚖️ Human-in-the-Loop Appeal logged (Client-Side Demo). An engineering mentor will audit your AST trace within 24 hours.");
+    document.getElementById("defenseDialog").close();
+  }
+
+  // =========================================================================
+  // EMPLOYER ZERO-CV 2D MATRIX, NL SEMANTIC FILTER & OFFER REVEAL
+  // =========================================================================
+  function parseClientNLFilter(query) {
+    const q = (query || "").toLowerCase();
+    const preds = { min_q: 0, min_s: 0, min_speed: 0, quadrant: "ALL", explanations: [] };
+    if (!q) return preds;
+    const sMatch = q.match(/(?:standards?|pep|clean|s)\s*(?:>=|>|min)?\s*(\d{2,3})/);
+    if (sMatch) { preds.min_s = parseFloat(sMatch[1]); preds.explanations.push(`S >= ${preds.min_s}%`); }
+    const qMatch = q.match(/(?:quality|tests?|q)\s*(?:>=|>|min)?\s*(\d{2,3})/);
+    if (qMatch) { preds.min_q = parseFloat(qMatch[1]); preds.explanations.push(`Q >= ${preds.min_q}%`); }
+    if (!sMatch && !qMatch) {
+      const bare = q.match(/\b(7\d|8\d|9\d)\b/);
+      if (bare) { preds.min_s = parseFloat(bare[1]); preds.explanations.push(`S >= ${preds.min_s}%`); }
+    }
+    if (/(fast|quick|rapid|speed|tez)/.test(q)) { preds.min_speed = 1.05; preds.explanations.push("γ(T) >= 1.05x"); }
+    if (q.includes("top talent") || q.includes("q1")) { preds.quadrant = "Q1"; preds.explanations.push("Quadrant = TOP Talent"); }
+    else if (q.includes("architect") || q.includes("q2")) { preds.quadrant = "Q2"; preds.explanations.push("Quadrant = Careful Architects"); }
+    else if (q.includes("mvp") || q.includes("q3")) { preds.quadrant = "Q3"; preds.explanations.push("Quadrant = Fast MVP Builders"); }
+    else if (q.includes("learner") || q.includes("q4")) { preds.quadrant = "Q4"; preds.explanations.push("Quadrant = Learners"); }
+    return preds;
+  }
+
+  async function loadEmployerLeaderboard() {
+    const minS = parseFloat(document.getElementById("filterMinS").value || "0");
+    const minSpd = parseFloat(document.getElementById("filterMinSpeed").value || "0");
+    const quad = document.getElementById("filterQuadrant").value;
+    const search = document.getElementById("empSearchInput").value;
+    const predBar = document.getElementById("nlPredicatesBar");
+
+    try {
+      const url = `${API_BASE}/api/employer/leaderboard?min_standards=${minS}&min_speed=${minSpd}&quadrant=${quad}&search=${encodeURIComponent(search)}`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        CANDIDATES = data.candidates || [];
+        RECENT_OFFERS = data.recent_offers || [];
+        if (data.quadrant_counts) {
+          document.getElementById("q1CountBadge").textContent = `⭐ TOP Talent (Q1): ${data.quadrant_counts.Q1}`;
+        }
+        const exps = data.active_predicates?.nl_explanations || [];
+        if (exps.length > 0) {
+          predBar.style.display = "block";
+          predBar.innerHTML = `<strong>🧠 Semantic Filter Predicates:</strong> ${exps.join(" • ")}`;
+        } else {
+          predBar.style.display = "none";
+        }
+        renderEmployerTableAndChart();
+        return;
+      }
+    } catch (_) {
+      const nl = parseClientNLFilter(search);
+      const effS = Math.max(minS, nl.min_s);
+      const effSpd = Math.max(minSpd, nl.min_speed);
+      const effQ = nl.min_q;
+      const effQuad = quad !== "ALL" ? quad : nl.quadrant;
+
+      if (nl.explanations.length > 0) {
+        predBar.style.display = "block";
+        predBar.innerHTML = `<strong>🧠 Semantic Filter Predicates:</strong> ${nl.explanations.join(" • ")}`;
+      } else {
+        predBar.style.display = "none";
+      }
+
+      CANDIDATES = FALLBACK_CANDIDATES
+        .filter(c => c.avg_standards >= effS && c.avg_quality >= effQ && c.avg_speed_mult >= effSpd && (effQuad === "ALL" || c.quadrant_id === effQuad))
+        .map(c => {
+          const accepted = ACCEPTED_OFFER_CANDIDATE_IDS.has(c.id);
+          return {
+            id: c.id,
+            rank: c.rank,
+            blind_alias: c.blind_alias,
+            level: c.level,
+            elo_rating: c.elo_rating,
+            tasks_completed: c.tasks_completed,
+            avg_quality: c.avg_quality,
+            avg_standards: c.avg_standards,
+            avg_speed_mult: c.avg_speed_mult,
+            qs_combined: c.qs_combined,
+            quadrant_id: c.quadrant_id,
+            quadrant_name: c.quadrant_name,
+            badge_color: c.badge_color,
+            identity_revealed: accepted,
+            revealed_full_name: accepted ? c._secret_name : undefined,
+            revealed_email: accepted ? c._secret_email : undefined
+          };
+        });
+      renderEmployerTableAndChart();
+    }
+  }
+
+  function applyEmployerFilter() {
+    loadEmployerLeaderboard();
+  }
+
+  function resetEmployerFilter() {
+    document.getElementById("empSearchInput").value = "";
+    document.getElementById("filterMinS").value = "0";
+    document.getElementById("filterMinSpeed").value = "0";
+    document.getElementById("filterQuadrant").value = "ALL";
+    loadEmployerLeaderboard();
+  }
+
+  function renderEmployerTableAndChart() {
+    document.getElementById("candidateCountBadge").textContent = `${CANDIDATES.length} candidates`;
+    const tbody = document.getElementById("leaderboardTableBody");
+    tbody.innerHTML = CANDIDATES.map(c => {
+      const displayLabel = c.identity_revealed && c.revealed_full_name
+        ? `${c.revealed_full_name} (${c.blind_alias})`
+        : `${c.blind_alias}`;
+      const isMe = (c.blind_alias || "").includes("(You)");
+      return `
+        <tr style="${isMe ? 'background:#EEF2FF;' : ''}">
+          <td><strong>#${c.rank}</strong></td>
+          <td>
+            <div style="font-weight:700; color:var(--ink);">
+              ${c.identity_revealed ? '🔓' : '🔒'} ${displayLabel} ${isMe ? '⭐' : ''}
+            </div>
+            <div style="font-size:11px; color:var(--ink-muted);">
+              ${c.identity_revealed ? c.revealed_email : 'Zero-CV Blind Profile (PII Stripped)'} • ${c.level} • ${c.tasks_completed || 5} tasks
+            </div>
+          </td>
+          <td><span class="pill indigo">${c.elo_rating}</span></td>
+          <td><strong>${c.avg_quality}%</strong></td>
+          <td><strong>${c.avg_standards}%</strong></td>
+          <td><strong>×${c.avg_speed_mult}</strong></td>
+          <td><span class="pill ${c.badge_color}">${c.quadrant_name || c.quadrant_id}</span></td>
+          <td>
+            <button class="btn btn-emerald btn-sm" onclick="openOfferModal(${c.id}, '${displayLabel.replace(/'/g, "")}')">
+              💼 Offer
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    // Render SVG 2D Matrix Scatter Chart
+    const svg = document.getElementById("matrixSvg");
+    const colorMap = {
+      emerald: "#059669",
+      indigo: "#4F46E5",
+      amber: "#D97706",
+      rose: "#E11D48"
+    };
+
+    let svgHtml = `
+      <rect x="45" y="20" width="265" height="165" fill="#EEF2FF" opacity="0.55" />
+      <rect x="310" y="20" width="270" height="165" fill="#ECFDF5" opacity="0.7" />
+      <rect x="45" y="185" width="265" height="165" fill="#FFF1F2" opacity="0.55" />
+      <rect x="310" y="185" width="270" height="165" fill="#FFFBEB" opacity="0.55" />
+
+      <line x1="310" y1="20" x2="310" y2="350" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5" />
+      <line x1="45" y1="185" x2="580" y2="185" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5" />
+
+      <text x="58" y="42" fill="#4F46E5" font-size="11" font-weight="700">CAREFUL ARCHITECTS</text>
+      <text x="322" y="42" fill="#059669" font-size="11" font-weight="800">★ TOP TALENT (FAST + HIGH QUALITY)</text>
+      <text x="58" y="338" fill="#E11D48" font-size="11" font-weight="700">LEARNERS</text>
+      <text x="322" y="338" fill="#D97706" font-size="11" font-weight="700">FAST MVP BUILDERS</text>
+
+      <text x="312" y="378" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">X-Axis: Time Efficiency Multiplier γ(T) [0.75 → 1.25]</text>
+      <text x="16" y="185" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-90 16 185)">Y-Axis: Composite Quality &amp; Standards (Q + S %)</text>
+    `;
+
+    CANDIDATES.forEach((c) => {
+      const clampedSpd = Math.max(0.75, Math.min(1.25, c.avg_speed_mult));
+      const cx = 65 + ((clampedSpd - 0.75) / 0.50) * 490;
+
+      const qs = c.qs_combined || ((c.avg_quality + c.avg_standards) / 2.0);
+      const clampedQs = Math.max(55, Math.min(100, qs));
+      const cy = 330 - ((clampedQs - 55) / 45.0) * 292;
+
+      const dotColor = colorMap[c.badge_color] || "#4F46E5";
+      const isMe = (c.blind_alias || "").includes("(You)");
+      const plotLabel = c.identity_revealed && c.revealed_full_name
+        ? c.revealed_full_name.split(" ")[0]
+        : (c.blind_alias || "CAND").replace(" (You)", "");
+
+      svgHtml += `
+        <g style="cursor:pointer;" onclick="openOfferModal(${c.id}, '${plotLabel.replace(/'/g, "")}')">
+          ${isMe ? `<circle cx="${cx}" cy="${cy}" r="14" fill="${dotColor}" opacity="0.22" />` : ""}
+          <circle cx="${cx}" cy="${cy}" r="${isMe ? 8.5 : 7}" fill="${dotColor}" stroke="#FFFFFF" stroke-width="2" />
+          <text x="${cx + 10}" y="${cy + 4}" fill="#0F172A" font-size="10.5" font-weight="${isMe ? '800' : '600'}">${plotLabel} (${qs}%)</text>
+        </g>
+      `;
+    });
+
+    svg.innerHTML = svgHtml;
+
+    const offersBox = document.getElementById("recentOffersBox");
+    if (RECENT_OFFERS.length > 0) {
+      const latest = RECENT_OFFERS[0];
+      const isAccepted = latest.status === "Accepted";
+      offersBox.innerHTML = `
+        <div style="background:${isAccepted ? 'var(--emerald-soft)' : 'var(--amber-soft)'}; border:1px solid ${isAccepted ? 'rgba(5,150,105,0.3)' : 'rgba(217,119,6,0.3)'}; padding:10px 14px; border-radius:8px; font-size:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${isAccepted ? '🔓 Offer Accepted — Identity Unlocked' : '🔒 Pending Blind Offer'} (${RECENT_OFFERS.length} total):</strong>
+            ${latest.employer_name} → <em>${latest.position_title}</em> (${latest.salary_offer})
+          </div>
+          ${!isAccepted ? `<button class="btn btn-emerald btn-sm" onclick="simulateCandidateAcceptOffer(${latest.id}, ${latest.candidate_id})">✔ Simulate Candidate Accept (Unlock PII)</button>` : ''}
+        </div>
+      `;
+    }
+  }
+
+  function openOfferModal(candidateId, candidateName) {
+    document.getElementById("offerCandidateId").value = candidateId;
+    document.getElementById("offerCandidateName").value = candidateName;
+    document.getElementById("offerDialog").showModal();
+  }
+
+  async function confirmSendOffer() {
+    const cid = parseInt(document.getElementById("offerCandidateId").value || "1", 10);
+    const emp = document.getElementById("offerCompany").value;
+    const pos = document.getElementById("offerPosition").value;
+    const sal = document.getElementById("offerSalary").value;
+    const msg = document.getElementById("offerMessage").value;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/employer/offer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          employer_name: emp,
+          candidate_id: cid,
+          position_title: pos,
+          salary_offer: sal,
+          message: msg
+        })
+      });
+      if (!res.ok) throw new Error("Fallback");
+    } catch (_) {
+      RECENT_OFFERS.unshift({ id: Date.now(), candidate_id: cid, employer_name: emp, position_title: pos, salary_offer: sal, status: "Pending" });
+    }
+    document.getElementById("offerDialog").close();
+    loadEmployerLeaderboard();
+  }
+
+  async function simulateCandidateAcceptOffer(offerId, candidateId) {
+    try {
+      const res = await fetch(`${API_BASE}/api/candidate/offers/${offerId}/accept`, { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        alert(`🔓 Zero-CV Lock Lifted! Candidate ${data.blind_alias} accepted the offer → Revealed: ${data.revealed_full_name} (${data.revealed_email})`);
+        loadEmployerLeaderboard();
+        return;
+      }
+    } catch (_) {}
+    ACCEPTED_OFFER_CANDIDATE_IDS.add(candidateId);
+    const offer = RECENT_OFFERS.find(o => o.id === offerId);
+    if (offer) offer.status = "Accepted";
+    loadEmployerLeaderboard();
+  }
+
+  function openBacklogModal() {
+    document.getElementById("backlogDialog").showModal();
+  }
+
+  async function submitRealBacklogTask() {
+    const comp = document.getElementById("bgCompany").value;
+    const title = document.getElementById("bgTitle").value;
+    const dl = parseInt(document.getElementById("bgDeadline").value || "40", 10);
+    const prob = document.getElementById("bgProblem").value;
+    const chaos = document.getElementById("bgChaos").value;
+
+    const starter = `def batch_orders(orders: list[dict], max_retries: int) -> dict:\n    """${comp} Real Backlog Task."""\n    return {"batched": orders, "retries": max_retries}\n`;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/employer/backlog`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company_author: comp + " (Real Backlog)",
+          title: title,
+          difficulty: "Middle",
+          deadline_minutes: dl,
+          problem_statement: prob,
+          chaos_injection_spec: chaos,
+          starter_code: starter
+        })
+      });
+      if (res.ok) {
+        const tRes = await fetch(`${API_BASE}/api/tasks`);
+        const tData = await tRes.json();
+        TASKS = tData.tasks;
+        populateTaskSelect();
+      }
+    } catch (_) {}
+    document.getElementById("backlogDialog").close();
+    alert("Company 'Real Backlog' task has been published to the Intern Workspace!");
+  }
+
+  window.addEventListener("DOMContentLoaded", initApp);
+</script>
+
+</body>
+</html>

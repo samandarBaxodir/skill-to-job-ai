@@ -1,0 +1,24 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment secrets (NEVER commit API keys)
+.env
+mvp/.env
+
+# Local SQLite database (auto-seeded on startup)
+*.db
+mvp/skill_to_job.db
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
